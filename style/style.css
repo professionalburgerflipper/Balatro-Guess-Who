@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'balatro';
+  src: url('../fonts/balatro.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
 body {
 	background-color: #2d5341;
 }
@@ -7,13 +15,15 @@ body {
 	display: grid;
 
 	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	row-gap: 15px;
 }
 
 #joker {
 	user-select: none;
 	margin-bottom: 15px;
 
-	display: flex;
+	display: grid;
+	grid-template-rows: 1fr, 1fr;
 	justify-content: center;
 	align-items: center;
 
@@ -27,12 +37,29 @@ body {
 }
 
 #jokerOverlay {
+	user-select: none;
 	display: grid;
   	grid-template-areas: "overlay";
 }
 
 #jokerOverlay > img, #jokerOverlay > div {
+  	-webkit-user-drag: none;
+  	-khtml-user-drag: none;
+ 	-moz-user-drag: none;
+  	-o-user-drag: none;
+
 	grid-area: overlay;
+}
+
+#jokerText {
+	user-select: none;
+	margin-top: 2px;
+	text-align: center;
+	border-radius: 5px;
+	color: white;
+
+
+	font-family: 'balatro';
 }
 
 @keyframes flip {
@@ -43,7 +70,7 @@ body {
 		transform: scaleX(0);
 	}
 	75% {
-		transform: scale(1.1);
+		transform: scale(1);
 	}
 }
 
@@ -65,11 +92,24 @@ body {
 	}
 }
 
+@keyframes frontFaceHalf {
+	0%, 50% {
+		opacity: 0%;
+	}
+	50%, 100% {
+		opacity: 50%;
+	}
+}
+
 .unselected {
 	animation: flip 0.2s ease-in-out;
 }
 
 .selected {
+	animation: flip 0.2s ease-in-out;
+}
+
+.peered {
 	animation: flip 0.2s ease-in-out;
 }
 
@@ -84,6 +124,10 @@ body {
 	opacity: 100%;
 }
 
+.unselected #jokerText {
+	color: rgba(199, 199, 199, 0.767);
+}
+
 
 .selected #jokerOverlay > img:nth-child(2) {
 	animation: frontFace 0.2s ease-in-out forwards;
@@ -92,5 +136,17 @@ body {
 
 .selected #jokerOverlay > img:nth-child(1) {
 	animation: backFace 0.2s ease-in-out forwards;
+	opacity: 0;
+}
+
+.peered #jokerOverlay > img:nth-child(2) {
+	transition-duration: 0s;
+	animation: frontFaceHalf 0.2s ease-in-out forwards;
+	opacity: 50%;
+}
+
+.peered #jokerOverlay > img:nth-child(1) {
+	transition-duration: 0s;
+	animation: backFace 0.1s ease-in-out forwards;
 	opacity: 0;
 }

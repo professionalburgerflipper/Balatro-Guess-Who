@@ -31,14 +31,34 @@ document.addEventListener('DOMContentLoaded', (event) => {
 		jokerDiv.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
 	});
 
-	jokerContainer.addEventListener('mouseleave', (e) => {
+	jokerContainer.addEventListener('mouseout', (e) => {
 		const jokerDiv = e.target.closest('.joker');
-		if (jokerDiv) {
+		if (jokerDiv && !jokerDiv.contains(e.relatedTarget)) {
 			jokerDiv.style.transform = `rotateX(0deg) rotateY(0deg)`;
 		}
 	});
 
 	populateJokers();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Control') {
+	for (joker of document.querySelector("#jokerContainer").children) {
+		if (joker.classList.contains("unselected")) {
+			joker.classList.add("peered");
+		}
+	}
+  }
+});
+
+document.addEventListener('keyup', (event) => {
+  if (event.key === 'Control') {
+	for (joker of document.querySelector("#jokerContainer").children) {
+		if (joker.classList.contains("peered")) {
+			joker.classList.remove("peered");
+		}
+	}
+  }
 });
 
 function populateJokers() {
@@ -77,6 +97,7 @@ function populateJokers() {
 		jokerImg = document.createElement('img');
 
 		jokerImg.src = `images/${joker}.png`;
+		jokerImg.draggable = false;
 		console.log(`images/${joker}.png`);
 
 		backImg = document.createElement('img');
@@ -90,10 +111,15 @@ function populateJokers() {
 		jokerOverlay.appendChild(backImg);
 		jokerOverlay.appendChild(jokerImg);
 
+		jokerText = document.createElement('div');
+		jokerText.id = "jokerText";
+		jokerText.innerHTML = `${joker}`;
+
 		jokerDiv = document.createElement('div');
 		jokerDiv.className = "joker selected";
 
 		jokerDiv.appendChild(jokerOverlay);
+		jokerDiv.appendChild(jokerText);
 
 		document.querySelector("#jokerContainer").appendChild(jokerDiv);
 
